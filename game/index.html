@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NUSANTARA GRAND PRIX — 3 Tracks, 6 Cars, 12 Racers, 5 Laps</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+  <div id="vignette"></div>
+  <div id="hud" class="hidden">
+    <div id="hud-top-left" class="panel">
+      <div class="hud-big"><span id="hud-lap">LAP 1/5</span></div>
+      <div class="hud-line">POS <b id="hud-pos">12</b>/12 &nbsp;·&nbsp; <span id="hud-track">JAKARTA STREET CIRCUIT</span></div>
+      <div class="hud-line">GAP <span id="hud-gap">+0.0s</span></div>
+    </div>
+    <div id="hud-top-right" class="panel">
+      <div class="hud-line">TIME <b id="hud-time">0:00.000</b></div>
+      <div class="hud-line">LAP <span id="hud-laptime">--:--.---</span></div>
+      <div class="hud-line">BEST <span id="hud-best">--:--.---</span></div>
+    </div>
+    <button id="exit-btn" class="hud-exit">✕&nbsp; MENU</button>
+    <div id="hud-speed" class="panel">
+      <div id="hud-speed-num">0</div>
+      <div class="hud-line">KM/H &nbsp;·&nbsp; <span id="hud-car">KOMODO GT</span></div>
+      <div id="hud-drift" class="hidden">DRIFT! +<span id="hud-drift-pts">0</span></div>
+    </div>
+    <div id="hud-minimap-wrap" class="panel"><canvas id="minimap" width="220" height="150"></canvas><div class="hud-line" id="hud-minimap-label">TRACK MAP</div></div>
+    <div id="hud-center"></div>
+    <div id="hud-toast"></div>
+    <div id="hud-bottom-bar">
+      <span>W A S D / ARROWS — DRIVE</span><span>SPACE — DRIFT</span><span>R — RESET</span><span>P — PAUSE</span><span>ESC — MENU</span><span>M — SOUND</span>
+    </div>
+  </div>
+  <div id="menu">
+    <div id="menu-inner">
+      <div id="menu-kicker">MAKE.FUN RACING · 3 TRACKS · 6 CARS · 12 RACERS · 5 LAPS</div>
+      <h1 id="menu-title">NUSANTARA<br>GRAND PRIX</h1>
+      <p id="menu-sub">Race the archipelago. Brake early, drift the hairpins, beat 11 rivals to the line.</p>
+      <div class="menu-section"><div class="menu-label">1 · CHOOSE YOUR TRACK</div><div id="track-list" class="card-row"></div></div>
+      <div class="menu-section"><div class="menu-label">2 · CHOOSE YOUR CAR</div><div id="car-list" class="card-row"></div></div>
+      <button id="start-btn">START RACE &nbsp;▶</button>
+      <div id="menu-hint">Keyboard: W A S D or arrows to drive · Space to drift · Mouse: menus &amp; buttons</div>
+    </div>
+  </div>
+  <div id="results" class="hidden">
+    <div id="results-inner">
+      <div id="results-kicker">RACE COMPLETE</div>
+      <h2 id="results-title">FINISH!</h2>
+      <div id="results-standings"></div>
+      <div id="results-times"></div>
+      <button id="again-btn">RACE AGAIN</button>
+      <button id="menu-btn" class="ghost">CHANGE TRACK / CAR</button>
+    </div>
+  </div>
+  <div id="pause" class="hidden"><div>PAUSED — press P to resume</div><button id="pause-exit-btn" class="ghost">BACK TO MENU</button></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

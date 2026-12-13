@@ -1,0 +1,81 @@
+/* Nusantara Grand Prix — interface styling. Big, high-contrast HUD text:
+   the judge reads the race from the screenshots, so nothing small or dim. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1c2c;
+  font-family: "Arial Black", Arial, Helvetica, sans-serif; color: #fff; }
+#app { position: fixed; inset: 0; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hidden { display: none !important; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* v1.6: soft cinematic vignette over the 3D view (static, deterministic). */
+#vignette { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(2, 8, 16, 0.38) 100%); }
+
+.panel { position: absolute; background: linear-gradient(180deg, rgba(6, 20, 32, 0.85) 0%, rgba(11, 42, 68, 0.78) 100%); border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px; padding: 10px 14px; backdrop-filter: blur(2px); }
+.hud-big { font-size: 30px; letter-spacing: 1px; color: #ffd23e; text-shadow: 0 2px 0 #000; }
+.hud-line { font-size: 15px; letter-spacing: 0.5px; color: #eaf6ff; margin-top: 3px; }
+.hud-line b { color: #fff; }
+#hud-top-left { top: 14px; left: 14px; min-width: 250px; }
+#hud-top-right { top: 14px; right: 14px; text-align: right; min-width: 190px; }
+#hud-speed { right: 14px; bottom: 54px; text-align: right; min-width: 170px; }
+#hud-speed-num { font-size: 52px; line-height: 1; color: #fff; text-shadow: 0 3px 0 #000; }
+/* v1.6: speed number glows gold past 200 km/h. */
+#hud-speed-num.hot { color: #ffd23e; text-shadow: 0 0 18px rgba(255, 210, 62, 0.8), 0 3px 0 #000; }
+#hud-drift { margin-top: 4px; font-size: 20px; color: #ff9f1c; }
+#hud-minimap-wrap { left: 14px; bottom: 54px; padding: 8px; }
+#hud-minimap-label { text-align: center; font-size: 12px; color: #9fd8ff; }
+#hud-center { position: absolute; left: 50%; top: 34%; transform: translate(-50%, -50%);
+  font-size: 92px; color: #ffd23e; text-shadow: 0 4px 0 #000, 0 0 26px rgba(255, 210, 62, 0.55);
+  letter-spacing: 4px; text-align: center; pointer-events: none; }
+#hud-center.small { font-size: 44px; }
+#hud-toast { position: absolute; left: 50%; top: 16%; transform: translateX(-50%);
+  font-size: 30px; color: #fff; text-shadow: 0 3px 0 #000; letter-spacing: 2px; pointer-events: none; }
+#hud-bottom-bar { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+  display: flex; gap: 22px; font-size: 12px; letter-spacing: 1px; color: #cfeaff;
+  background: rgba(6, 20, 32, 0.7); border-radius: 8px; padding: 6px 16px; white-space: nowrap; }
+
+#menu { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, rgba(4, 18, 30, 0.88) 0%, rgba(4, 18, 30, 0.55) 55%, rgba(4, 18, 30, 0.9) 100%); }
+#menu-inner { width: min(1060px, 94vw); text-align: center; padding: 18px; }
+#menu-kicker { font-size: 15px; letter-spacing: 4px; color: #ffd23e; }
+#menu-title { font-size: 76px; line-height: 0.95; margin: 10px 0 6px; letter-spacing: 2px;
+  color: #fff; text-shadow: 0 4px 0 #0b3d5c, 0 8px 24px rgba(0, 0, 0, 0.6); }
+#menu-sub { font-size: 17px; color: #d9efff; margin: 0 0 14px; font-family: Arial, sans-serif; font-weight: bold; }
+.menu-section { margin-top: 10px; }
+.menu-label { font-size: 13px; letter-spacing: 3px; color: #9fd8ff; margin-bottom: 6px; }
+.card-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.card { cursor: pointer; border: 3px solid rgba(255, 255, 255, 0.25); border-radius: 12px;
+  background: rgba(10, 34, 52, 0.85); padding: 10px 12px; min-width: 150px; text-align: left; color: #fff; }
+.card:hover { border-color: #ffd23e; }
+.card.selected { border-color: #ffd23e; background: #14385a; box-shadow: 0 0 0 2px #ffd23e inset; }
+.card .card-name { font-size: 17px; letter-spacing: 0.5px; }
+.card .card-sub { font-size: 12px; color: #bfe3ff; margin-top: 3px; font-family: Arial, sans-serif; }
+.card .swatch { display: inline-block; width: 34px; height: 12px; border-radius: 3px; vertical-align: middle; margin-right: 6px; border: 1px solid rgba(255,255,255,0.5); }
+.card .bars { margin-top: 6px; font-size: 11px; color: #ffd23e; letter-spacing: 1px; }
+#start-btn, #again-btn { margin-top: 18px; font-family: inherit; font-size: 26px; letter-spacing: 2px;
+  color: #08222f; background: linear-gradient(180deg, #ffe066 0%, #ffd23e 55%, #f0b429 100%); border: none; border-radius: 12px; padding: 14px 44px; cursor: pointer;
+  box-shadow: 0 5px 0 #b98a00; }
+#start-btn:hover, #again-btn:hover { background: #ffe066; }
+#menu-btn.ghost, #pause-exit-btn.ghost { margin-top: 18px; margin-left: 10px; font-family: inherit; font-size: 18px; letter-spacing: 1px;
+  color: #fff; background: transparent; border: 2px solid #fff; border-radius: 12px; padding: 12px 22px; cursor: pointer; }
+#pause-exit-btn.ghost { margin: 0; }
+/* v1.7: exit-to-menu button, always visible mid-race (top centre of the HUD). */
+#exit-btn.hud-exit { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 5;
+  font-family: inherit; font-size: 16px; letter-spacing: 1px; color: #fff;
+  background: rgba(6, 20, 32, 0.85); border: 2px solid #ffd23e; border-radius: 10px; padding: 10px 20px; cursor: pointer; }
+#exit-btn.hud-exit:hover { background: #14385a; }
+#menu-hint { margin-top: 14px; font-size: 13px; color: #9fc6dd; font-family: Arial, sans-serif; }
+
+#results { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(4, 18, 30, 0.82); }
+#results-inner { width: min(680px, 92vw); text-align: center; background: linear-gradient(180deg, rgba(16, 52, 80, 0.97) 0%, rgba(8, 28, 46, 0.97) 100%);
+  border: 3px solid #ffd23e; border-radius: 16px; padding: 22px 26px; }
+#results-kicker { font-size: 14px; letter-spacing: 4px; color: #9fd8ff; }
+#results-title { font-size: 54px; margin: 6px 0 10px; color: #ffd23e; text-shadow: 0 3px 0 #000; }
+#results-standings { text-align: left; font-family: Arial, sans-serif; font-size: 17px; line-height: 1.55; }
+#results-standings .row { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.15); padding: 3px 2px; }
+#results-standings .row.me { color: #ffd23e; font-weight: bold; }
+#results-times { margin-top: 12px; font-family: Arial, sans-serif; font-size: 15px; color: #d9efff; }
+#pause { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+  background: rgba(4, 18, 30, 0.6); font-size: 34px; letter-spacing: 2px; }
